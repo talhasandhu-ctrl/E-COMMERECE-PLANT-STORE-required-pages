@@ -41,11 +41,13 @@ export default function Cart() {
 
   if (cartItems.length === 0) {
     return (
-      <main className="section-container">
-        <div className="auth-card">
-          <h2>Your Cart is Empty</h2>
+      <main className="py-16 px-8 flex flex-col items-center">
+        <div className="bg-white p-12 rounded-[20px] shadow-[0_5px_20px_rgba(0,0,0,0.08)] w-full max-w-[400px] flex flex-col items-center gap-6">
+          <h2 className="font-serif">Your Cart is Empty</h2>
           <p>Looks like you haven't added any plants yet.</p>
-          <Link to="/shop" className="btn btn-primary">Start Shopping</Link>
+          <Link to="/shop" className="inline-flex justify-center items-center px-6 py-3 rounded-full font-semibold cursor-pointer border-none transition-all duration-300 bg-[#2d6a4f] text-white hover:bg-[#1b4332]">
+            Start Shopping
+          </Link>
         </div>
       </main>
     );
@@ -53,45 +55,68 @@ export default function Cart() {
 
   return (
     <main>
-      <section className="cart-container">
-        <div className="cart-items">
-          <h2>Your Cart</h2>
+      <section className="flex max-w-[1000px] mx-auto my-16 gap-8 px-8 w-full max-md:flex-col">
+        {/* Cart items */}
+        <div className="flex-[2] flex flex-col gap-4">
+          <h2 className="font-serif">Your Cart</h2>
           {cartItems.map(item => (
-            <div key={item.id} className="cart-item">
-              <div className="cart-item-img">
-                <img src={item.img} alt={item.name} />
+            <div key={item.id} className="flex items-center p-4 bg-white rounded-[15px] shadow-[0_2px_10px_rgba(0,0,0,0.05)] gap-4">
+              <div className="w-[80px] h-[80px] bg-[#d8f3dc] rounded-[10px] flex justify-center items-center">
+                <img src={item.img} alt={item.name} className="max-h-[80%]" />
               </div>
-              <div className="cart-item-details">
-                <h3>{item.name}</h3>
-                <p className="product-price">${item.price.toFixed(2)}</p>
-                <div className="qty-selector">
-                  <button className="qty-btn" onClick={() => updateQuantity(item.id, -1)}>-</button>
+              <div className="flex-1 flex flex-col">
+                <h3 className="font-serif">{item.name}</h3>
+                <p className="text-[#f5a623] font-bold text-xl">${item.price.toFixed(2)}</p>
+                <div className="flex items-center gap-4">
+                  <button
+                    className="w-[30px] h-[30px] rounded-full border border-[#2d6a4f] bg-white cursor-pointer flex justify-center items-center"
+                    onClick={() => updateQuantity(item.id, -1)}
+                  >
+                    -
+                  </button>
                   <span>{item.qty}</span>
-                  <button className="qty-btn" onClick={() => updateQuantity(item.id, 1)}>+</button>
+                  <button
+                    className="w-[30px] h-[30px] rounded-full border border-[#2d6a4f] bg-white cursor-pointer flex justify-center items-center"
+                    onClick={() => updateQuantity(item.id, 1)}
+                  >
+                    +
+                  </button>
                 </div>
               </div>
-              <div className="cart-item-details">
+              <div className="flex flex-col gap-2">
                 <p>Subtotal: ${(item.price * item.qty).toFixed(2)}</p>
-                <button className="btn btn-outline" onClick={() => removeItem(item.id)}>Remove</button>
+                <button
+                  className="inline-flex justify-center items-center px-6 py-3 rounded-full font-semibold cursor-pointer transition-all duration-300 bg-transparent border-2 border-[#2d6a4f] text-[#2d6a4f] hover:bg-[#2d6a4f] hover:text-white"
+                  onClick={() => removeItem(item.id)}
+                >
+                  Remove
+                </button>
               </div>
             </div>
           ))}
         </div>
-        <div className="cart-summary">
-          <h2>Order Summary</h2>
-          <div className="shop-filter-bar">
+
+        {/* Order summary */}
+        <div className="flex-1 bg-white p-8 rounded-[15px] shadow-[0_2px_10px_rgba(0,0,0,0.05)] flex flex-col gap-4 h-fit">
+          <h2 className="font-serif">Order Summary</h2>
+          <div className="flex justify-between items-center">
             <span>Subtotal:</span>
             <span>${subtotal.toFixed(2)}</span>
           </div>
-          <div className="shop-filter-bar">
+          <div className="flex justify-between items-center">
             <span>Delivery:</span>
             <span>${delivery.toFixed(2)}</span>
           </div>
-          <div className="shop-filter-bar">
-            <h3>Total:</h3>
-            <h3 className="product-price">${total.toFixed(2)}</h3>
+          <div className="flex justify-between items-center">
+            <h3 className="font-serif">Total:</h3>
+            <h3 className="text-[#f5a623] font-bold text-xl font-serif">${total.toFixed(2)}</h3>
           </div>
-          <button className="btn btn-primary" onClick={clearCart}>Checkout</button>
+          <button
+            className="inline-flex justify-center items-center px-6 py-3 rounded-full font-semibold cursor-pointer border-none transition-all duration-300 bg-[#2d6a4f] text-white hover:bg-[#1b4332]"
+            onClick={clearCart}
+          >
+            Checkout
+          </button>
         </div>
       </section>
     </main>

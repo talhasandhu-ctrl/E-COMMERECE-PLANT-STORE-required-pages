@@ -33,23 +33,28 @@ export default function Navbar() {
     { path: '/login', label: 'Login' },
   ];
 
-  const isActive = (path: string) => {
-    return location.pathname === path ? 'active' : '';
-  };
+  const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="navbar">
-      <Link to="/" className="nav-brand">
-        <img src="/images/logo.svg" alt="GreenLeaf Logo" />
+    <nav className="flex justify-between items-center px-8 py-4 bg-white sticky top-0 z-[100] shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
+      {/* Brand */}
+      <Link to="/" className="flex items-center font-serif text-2xl font-bold text-[#2d6a4f]">
+        <img src="/images/logo.svg" alt="GreenLeaf Logo" className="h-[30px] mr-[10px]" />
         GreenLeaf
       </Link>
-      
-      <div className={`nav-links ${isMenuOpen ? 'show' : ''}`}>
+
+      {/* Nav links — desktop */}
+      <div className={`items-center gap-6 font-semibold
+        ${isMenuOpen
+          ? 'flex flex-col absolute top-full left-0 w-full bg-white py-4 shadow-[0_5px_10px_rgba(0,0,0,0.05)] z-[100]'
+          : 'hidden md:flex'
+        }`}
+      >
         {navLinks.map((link) => (
-          <Link 
-            key={link.path} 
-            to={link.path} 
-            className={isActive(link.path)}
+          <Link
+            key={link.path}
+            to={link.path}
+            className={`transition-colors duration-300 hover:text-[#2d6a4f] ${isActive(link.path) ? 'text-[#2d6a4f]' : ''}`}
             onClick={() => setIsMenuOpen(false)}
           >
             {link.label}
@@ -57,15 +62,24 @@ export default function Navbar() {
         ))}
       </div>
 
-      <Link to="/cart" className="cart-icon">
+      {/* Cart icon */}
+      <Link to="/cart" className="relative flex items-center">
         <span>🛒</span>
-        {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+        {cartCount > 0 && (
+          <span className="absolute -top-2 -right-3 bg-[#f5a623] text-white text-xs px-[6px] py-[2px] rounded-[10px] font-bold">
+            {cartCount}
+          </span>
+        )}
       </Link>
-      
-      <div className="hamburger" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-        <span></span>
-        <span></span>
-        <span></span>
+
+      {/* Hamburger */}
+      <div
+        className="flex md:hidden flex-col cursor-pointer gap-[5px]"
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+      >
+        <span className="w-[25px] h-[3px] bg-[#1b4332] transition-all duration-300 block"></span>
+        <span className="w-[25px] h-[3px] bg-[#1b4332] transition-all duration-300 block"></span>
+        <span className="w-[25px] h-[3px] bg-[#1b4332] transition-all duration-300 block"></span>
       </div>
     </nav>
   );

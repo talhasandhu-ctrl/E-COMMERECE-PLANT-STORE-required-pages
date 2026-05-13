@@ -39,54 +39,63 @@ export default function Shop() {
 
   return (
     <main>
-      <div className="shop-filter-bar">
-        <div className="filter-group">
-          <input 
-            type="text" 
-            placeholder="Search plants..." 
-            className="filter-input"
+      {/* Filter bar */}
+      <div className="flex justify-between items-center px-8 py-4 bg-[#d8f3dc] sticky top-[70px] z-[90] flex-wrap gap-4">
+        <div className="flex items-center gap-4">
+          <input
+            type="text"
+            placeholder="Search plants..."
+            className="px-4 py-2 rounded-full border border-[#2d6a4f] outline-none"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="filter-buttons">
+        <div className="flex gap-2">
           {['All', 'Indoor', 'Outdoor', 'Succulents'].map(cat => (
-            <button 
+            <button
               key={cat}
-              className={`filter-btn ${category === cat ? 'active' : ''}`}
+              className={`px-4 py-2 rounded-full border border-[#2d6a4f] cursor-pointer transition-colors duration-200 ${category === cat ? 'bg-[#2d6a4f] text-white' : 'bg-transparent text-[#1b4332]'}`}
               onClick={() => setCategory(cat)}
             >
               {cat}
             </button>
           ))}
         </div>
-        <div className="filter-group">
+        <div className="flex items-center gap-4">
           <label htmlFor="price">Max Price: ${maxPrice}</label>
-          <input 
-            type="range" 
-            id="price" 
-            min="0" 
-            max="200" 
+          <input
+            type="range"
+            id="price"
+            min="0"
+            max="200"
             value={maxPrice}
             onChange={e => setMaxPrice(Number(e.target.value))}
           />
         </div>
       </div>
 
-      <section className="section-container">
-        <div className="cards-wrapper">
+      {/* Plant cards */}
+      <section className="py-16 px-8 flex flex-col items-center">
+        <div className="flex justify-center flex-wrap gap-8 w-full max-w-[1200px]">
           {filteredPlants.map(plant => (
-            <div key={plant.id} className="product-card">
-              <div className="product-img-box">
-                <img src={plant.img} alt={plant.name} />
+            <div key={plant.id} className="bg-white rounded-[15px] overflow-hidden shadow-[0_4px_15px_rgba(0,0,0,0.05)] flex flex-col w-[250px] transition-transform duration-300 hover:-translate-y-[5px]">
+              <div className="h-[200px] bg-[#d8f3dc] flex justify-center items-center p-4">
+                <img src={plant.img} alt={plant.name} className="max-h-full max-w-full" />
               </div>
-              <div className="product-info">
-                <h3>{plant.name}</h3>
+              <div className="p-6 flex flex-col gap-2 flex-1">
+                <h3 className="font-serif">{plant.name}</h3>
                 <p>{plant.category}</p>
-                <p className="product-price">${plant.price.toFixed(2)}</p>
-                <div className="filter-buttons">
-                  <button className="btn btn-primary" onClick={() => addToCart(plant)}>Add to Cart</button>
-                  <Link to="/plant-details" className="btn btn-outline">Details</Link>
+                <p className="text-[#f5a623] font-bold text-xl">${plant.price.toFixed(2)}</p>
+                <div className="flex gap-2">
+                  <button
+                    className="inline-flex justify-center items-center px-6 py-3 rounded-full font-semibold cursor-pointer border-none transition-all duration-300 bg-[#2d6a4f] text-white hover:bg-[#1b4332]"
+                    onClick={() => addToCart(plant)}
+                  >
+                    Add to Cart
+                  </button>
+                  <Link to="/plant-details" className="inline-flex justify-center items-center px-6 py-3 rounded-full font-semibold cursor-pointer transition-all duration-300 bg-transparent border-2 border-[#2d6a4f] text-[#2d6a4f] hover:bg-[#2d6a4f] hover:text-white">
+                    Details
+                  </Link>
                 </div>
               </div>
             </div>

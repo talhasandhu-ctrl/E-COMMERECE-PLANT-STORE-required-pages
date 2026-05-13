@@ -23,43 +23,45 @@ export default function Login() {
   };
 
   return (
-    <main className="auth-container">
-      <div className="auth-card">
-        <h2>Login to GreenLeaf</h2>
-        {error && <p>{error}</p>}
-        <form onSubmit={handleSubmit} className="form-group">
-          <div className="form-group">
+    <main className="flex justify-center items-center min-h-[80vh] px-8">
+      <div className="bg-white p-12 rounded-[20px] shadow-[0_5px_20px_rgba(0,0,0,0.08)] w-full max-w-[400px] flex flex-col items-center gap-6">
+        <h2 className="font-serif">Login to GreenLeaf</h2>
+        {error && <p className="text-red-500 text-sm">{error}</p>}
+        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4">
+          <div className="w-full flex flex-col gap-2">
             <label htmlFor="email">Email</label>
-            <input 
-              type="email" 
-              id="email" 
-              className="form-input"
+            <input
+              type="email"
+              id="email"
+              className="w-full px-4 py-3 border border-gray-300 rounded-full outline-none focus:border-[#2d6a4f]"
               value={email}
               onChange={e => setEmail(e.target.value)}
             />
           </div>
-          <div className="form-group">
+          <div className="w-full flex flex-col gap-2">
             <label htmlFor="password">Password</label>
-            <input 
-              type={showPassword ? "text" : "password"} 
-              id="password" 
-              className="form-input"
+            <input
+              type={showPassword ? "text" : "password"}
+              id="password"
+              className="w-full px-4 py-3 border border-gray-300 rounded-full outline-none focus:border-[#2d6a4f]"
               value={password}
               onChange={e => setPassword(e.target.value)}
             />
           </div>
-          <div className="form-group">
-            <button 
-              type="button" 
-              className="btn btn-outline" 
+          <div className="w-full flex flex-col gap-2">
+            <button
+              type="button"
+              className="inline-flex justify-center items-center px-6 py-3 rounded-full font-semibold cursor-pointer transition-all duration-300 bg-transparent border-2 border-[#2d6a4f] text-[#2d6a4f] hover:bg-[#2d6a4f] hover:text-white"
               onClick={() => setShowPassword(!showPassword)}
             >
               {showPassword ? 'Hide Password' : 'Show Password'}
             </button>
           </div>
-          <button type="submit" className="btn btn-primary">Login</button>
+          <button type="submit" className="inline-flex justify-center items-center px-6 py-3 rounded-full font-semibold cursor-pointer border-none transition-all duration-300 bg-[#2d6a4f] text-white hover:bg-[#1b4332]">
+            Login
+          </button>
         </form>
-        <p>Don't have an account? <Link to="/register">Register here</Link></p>
+        <p>Don't have an account? <Link to="/register" className="text-[#2d6a4f] font-semibold hover:underline">Register here</Link></p>
       </div>
     </main>
   );

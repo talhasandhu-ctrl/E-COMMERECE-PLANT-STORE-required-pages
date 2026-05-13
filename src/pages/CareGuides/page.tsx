@@ -16,16 +16,28 @@ export default function CareGuides() {
   };
 
   return (
-    <main className="section-container">
-      <h2 className="section-title">Plant Care Guides</h2>
-      <div className="cards-wrapper">
+    <main className="py-16 px-8 flex flex-col items-center">
+      <h2 className="text-center mb-12 text-4xl font-serif relative inline-block after:content-[''] after:absolute after:-bottom-[10px] after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-1 after:bg-[#2d6a4f] after:rounded-sm">
+        Plant Care Guides
+      </h2>
+      <div className="flex justify-center flex-wrap gap-8 w-full max-w-[1200px]">
         {GUIDES.map(guide => (
-          <div key={guide.id} className={`accordion-item ${activeId === guide.id ? 'active' : ''}`}>
-            <div className="accordion-header" onClick={() => toggleAccordion(guide.id)}>
-              <img src="/images/plant.svg" alt="Icon" className="accordion-icon" />
-              <h3>{guide.title}</h3>
+          <div
+            key={guide.id}
+            className="w-full max-w-[800px] mb-4 bg-white rounded-[15px] overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.05)]"
+          >
+            <div
+              className="px-6 py-6 flex items-center gap-4 cursor-pointer bg-[#d8f3dc]"
+              onClick={() => toggleAccordion(guide.id)}
+            >
+              <img src="/images/plant.svg" alt="Icon" className="w-[40px] h-[40px]" />
+              <h3 className="font-serif">{guide.title}</h3>
             </div>
-            <div className="accordion-content">
+            <div
+              className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                activeId === guide.id ? 'max-h-[500px] px-6 py-6' : 'max-h-0 px-6 py-0'
+              }`}
+            >
               <p>{guide.content}</p>
             </div>
           </div>
