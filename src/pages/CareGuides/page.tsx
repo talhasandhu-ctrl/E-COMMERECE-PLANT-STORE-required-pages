@@ -16,29 +16,29 @@ export default function CareGuides() {
   };
 
   return (
-    <main className="py-16 px-8 flex flex-col items-center">
-      <h2 className="text-center mb-12 text-4xl font-serif relative inline-block after:content-[''] after:absolute after:-bottom-[10px] after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-1 after:bg-[#2d6a4f] after:rounded-sm">
+    <main className="py-16 px-8 flex flex-col items-center bg-[#f8fffe] dark:bg-gray-900 min-h-screen transition-colors duration-300">
+      <h2 className="text-center mb-12 text-4xl font-serif relative inline-block after:content-[''] after:absolute after:-bottom-[10px] after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-1 after:bg-[#2d6a4f] dark:after:bg-[#d8f3dc] after:rounded-sm text-[#1b1b1b] dark:text-white">
         Plant Care Guides
       </h2>
       <div className="flex justify-center flex-wrap gap-8 w-full max-w-[1200px]">
         {GUIDES.map(guide => (
           <div
             key={guide.id}
-            className="w-full max-w-[800px] mb-4 bg-white rounded-[15px] overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.05)]"
+            className="w-full max-w-[800px] mb-4 bg-white dark:bg-gray-800 rounded-[15px] overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-gray-950 border border-transparent dark:border-gray-700 transition-colors"
           >
             <div
-              className="px-6 py-6 flex items-center gap-4 cursor-pointer bg-[#d8f3dc]"
+              className="px-6 py-6 flex items-center gap-4 cursor-pointer bg-[#d8f3dc] dark:bg-gray-700 transition-colors"
               onClick={() => toggleAccordion(guide.id)}
             >
               <img src="/images/plant.svg" alt="Icon" className="w-[40px] h-[40px]" />
-              <h3 className="font-serif">{guide.title}</h3>
+              <h3 className="font-serif text-[#1b1b1b] dark:text-white">{guide.title}</h3>
             </div>
             <div
               className={`overflow-hidden transition-all duration-300 ease-in-out ${
                 activeId === guide.id ? 'max-h-[500px] px-6 py-6' : 'max-h-0 px-6 py-0'
               }`}
             >
-              <p>{guide.content}</p>
+              <p className="text-[#4a4a4a] dark:text-gray-300">{guide.content}</p>
             </div>
           </div>
         ))}

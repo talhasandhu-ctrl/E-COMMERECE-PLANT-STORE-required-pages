@@ -11,6 +11,9 @@ import Contact from './pages/Contact/page';
 import Login from './pages/Login/page';
 import Register from './pages/Register/page';
 import Dashboard from './pages/Dashboard/page';
+import Reviews from './pages/Reviews/page';
+import Profile from './pages/Profile/page';
+import Teams from './pages/Teams/page';
 
 function App() {
   return (
@@ -27,6 +30,9 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/reviews" element={<Reviews />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/teams" element={<Teams />} />
       </Routes>
       <Footer />
     </BrowserRouter>
